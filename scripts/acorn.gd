@@ -1,4 +1,5 @@
 extends TextureButton
+@onready var acorn_2: AudioStreamPlayer = $"../Acorn2"
 
 
 # Called when the node enters the scene tree for the first time.
@@ -14,3 +15,5 @@ func _process(delta: float) -> void:
 func _on_pressed() -> void:
 	AutoloadMain.acorns += AutoloadMain.click_value
 	print(AutoloadMain.acorns)
+	acorn_2.pitch_scale = randf_range(0.9, 1.1)
+	acorn_2.play()

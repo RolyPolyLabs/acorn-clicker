@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dfprfqyhkvyai" path="res://art/acorn_big.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bvrjop6u3q071" path="res://scripts/acorn_counter.gd" id="1_lquwl"]
 [ext_resource type="Texture2D" uid="uid://ctq3u01qgo7dj" path="res://art/acorn_big_pressed.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://o66c0dh8q5vk" path="res://art/acorn_brown.png" id="3_5vw27"]
 [ext_resource type="BitMap" uid="uid://qsqf2f7r2kp8" path="res://art/Acorn_Mask.png" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://c7bj3yc6u4k2m" path="res://scripts/acorn.gd" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://dehqinnevstao" path="res://sfx/Acorn.mp3" id="7_272bh"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0xm2m"]
 
@@ -42,17 +44,17 @@ grow_vertical = 2
 theme = ExtResource("1_7mycd")
 alignment = 1
 
-[node name="Acorns_Collected_Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1806182559]
-layout_mode = 2
-theme = ExtResource("1_7mycd")
-text = "Acorns Collected:"
-horizontal_alignment = 1
-
 [node name="Number" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=301760842]
 layout_mode = 2
 theme = ExtResource("1_7mycd")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 horizontal_alignment = 1
 script = ExtResource("1_lquwl")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=788177237]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_5vw27")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1959082795]
 layout_mode = 2
@@ -72,6 +74,9 @@ texture_click_mask = ExtResource("3_h2yge")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("4_1bvp3")
+
+[node name="Acorn2" type="AudioStreamPlayer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1709625627]
+stream = ExtResource("7_272bh")
 
 [node name="Right Empty" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1828912259]
 custom_minimum_size = Vector2(75, 0)
