@@ -1,0 +1,22 @@
+[gd_resource type="Theme" format=3 uid="uid://d14ww8ewwkvr2"]
+
+[ext_resource type="FontFile" uid="uid://bdb3gjqg53r26" path="res://fonts/AnakOrang-pgzYd.otf" id="1_6coeb"]
+[ext_resource type="Texture2D" uid="uid://biw8lj1xgaxma" path="res://art/Hand_Drawn_Panel.png" id="2_4gni0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6coeb"]
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+texture = ExtResource("2_4gni0")
+texture_margin_left = 17.0
+texture_margin_top = 38.0
+texture_margin_right = 18.0
+texture_margin_bottom = 13.0
+modulate_color = Color(0.5582721, 0.34807566, 0.16312504, 1)
+
+[resource]
+default_font = ExtResource("1_6coeb")
+Label/font_sizes/font_size = 32
+Label/fonts/font = ExtResource("1_6coeb")
+Panel/styles/panel = SubResource("StyleBoxTexture_6coeb")

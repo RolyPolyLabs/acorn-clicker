@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b53urgkrebn7n"]
 
+[ext_resource type="Theme" uid="uid://d14ww8ewwkvr2" path="res://styles/AcornTheme.tres" id="1_7mycd"]
 [ext_resource type="Texture2D" uid="uid://dfprfqyhkvyai" path="res://art/acorn_big.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bvrjop6u3q071" path="res://scripts/acorn_counter.gd" id="1_lquwl"]
 [ext_resource type="Texture2D" uid="uid://ctq3u01qgo7dj" path="res://art/acorn_big_pressed.png" id="2_0xm2m"]
@@ -29,6 +30,7 @@ layout_mode = 2
 [node name="Panel" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=755674911]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
+theme = ExtResource("1_7mycd")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel" unique_id=1575428500]
 layout_mode = 1
@@ -37,15 +39,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_7mycd")
 alignment = 1
 
 [node name="Acorns_Collected_Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1806182559]
 layout_mode = 2
+theme = ExtResource("1_7mycd")
 text = "Acorns Collected:"
 horizontal_alignment = 1
 
 [node name="Number" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=301760842]
 layout_mode = 2
+theme = ExtResource("1_7mycd")
 horizontal_alignment = 1
 script = ExtResource("1_lquwl")
 
@@ -76,5 +81,6 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_0xm2m")
 [node name="Buy Panel" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1772839812]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+theme = ExtResource("1_7mycd")
 
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" method="_on_pressed"]
