@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b53urgkrebn7n"]
+
+[ext_resource type="Texture2D" uid="uid://dfprfqyhkvyai" path="res://art/acorn_big.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bvrjop6u3q071" path="res://scripts/acorn_counter.gd" id="1_lquwl"]
+[ext_resource type="Texture2D" uid="uid://ctq3u01qgo7dj" path="res://art/acorn_big_pressed.png" id="2_0xm2m"]
+[ext_resource type="BitMap" uid="uid://qsqf2f7r2kp8" path="res://art/Acorn_Mask.png" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://c7bj3yc6u4k2m" path="res://scripts/acorn.gd" id="4_1bvp3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0xm2m"]
+
+[node name="Main" type="Node2D" unique_id=1464040168]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=177610142]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1184539676]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1829045709]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=755674911]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel" unique_id=1575428500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Acorns_Collected_Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1806182559]
+layout_mode = 2
+text = "Acorns Collected:"
+horizontal_alignment = 1
+
+[node name="Number" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=301760842]
+layout_mode = 2
+horizontal_alignment = 1
+script = ExtResource("1_lquwl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1959082795]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Left Empty" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1222797933]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0xm2m")
+
+[node name="Acorn" type="TextureButton" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=694378642]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("1_ig7tw")
+texture_pressed = ExtResource("2_0xm2m")
+texture_click_mask = ExtResource("3_h2yge")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_1bvp3")
+
+[node name="Right Empty" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1828912259]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0xm2m")
+
+[node name="Buy Panel" type="Panel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1772839812]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" method="_on_pressed"]

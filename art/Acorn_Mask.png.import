@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://qsqf2f7r2kp8"
+path="res://.godot/imported/Acorn_Mask.png-86b7c255cb6b224aaca54a996f0c0735.res"
+
+[deps]
+
+source_file="res://art/Acorn_Mask.png"
+dest_files=["res://.godot/imported/Acorn_Mask.png-86b7c255cb6b224aaca54a996f0c0735.res"]
+
+[params]
+
+create_from=0
+threshold=0.5
