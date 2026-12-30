@@ -2,16 +2,26 @@
 
 [ext_resource type="Theme" uid="uid://d14ww8ewwkvr2" path="res://styles/AcornTheme.tres" id="1_7mycd"]
 [ext_resource type="Texture2D" uid="uid://dfprfqyhkvyai" path="res://art/acorn_big.png" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://b1py7rww5y5qq" path="res://art/background.png" id="1_kek77"]
 [ext_resource type="Script" uid="uid://bvrjop6u3q071" path="res://scripts/acorn_counter.gd" id="1_lquwl"]
 [ext_resource type="Texture2D" uid="uid://ctq3u01qgo7dj" path="res://art/acorn_big_pressed.png" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://yphq5n64gmaf" path="res://scripts/bg_moving.gd" id="2_efxa6"]
 [ext_resource type="Texture2D" uid="uid://o66c0dh8q5vk" path="res://art/acorn_brown.png" id="3_5vw27"]
 [ext_resource type="BitMap" uid="uid://qsqf2f7r2kp8" path="res://art/Acorn_Mask.png" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://c7bj3yc6u4k2m" path="res://scripts/acorn.gd" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://dehqinnevstao" path="res://sfx/Acorn.mp3" id="7_272bh"]
+[ext_resource type="Script" uid="uid://dix7dewnma7sg" path="res://scripts/shop_buy.gd" id="10_4c57u"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0xm2m"]
 
 [node name="Main" type="Node2D" unique_id=1464040168]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1478234861]
+offset_right = 2304.0
+offset_bottom = 1296.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_kek77")
+script = ExtResource("2_efxa6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=177610142]
 
@@ -88,4 +98,39 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme = ExtResource("1_7mycd")
 
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel" unique_id=434939822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer" unique_id=2008828106]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=114598252]
+layout_mode = 2
+theme = ExtResource("1_7mycd")
+text = "+1 Click Power
+100 🌰"
+script = ExtResource("10_4c57u")
+cost = 100
+add = 1
+
+[node name="Button2" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=477767220]
+layout_mode = 2
+theme = ExtResource("1_7mycd")
+text = "+1 Squirrel
+200 🌰"
+script = ExtResource("10_4c57u")
+cost = 200
+squirrel = 1
+
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button2" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button2" method="_on_pressed"]

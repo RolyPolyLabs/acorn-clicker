@@ -23,6 +23,10 @@ AutoloadMain="*uid://dsti8d7ruq18w"
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
+[gui]
+
+theme/custom_font="res://fonts/acorn_font.tres"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
