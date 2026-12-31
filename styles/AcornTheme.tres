@@ -3,13 +3,16 @@
 [ext_resource type="FontFile" uid="uid://bdb3gjqg53r26" path="res://fonts/AnakOrang-pgzYd.otf" id="1_6coeb"]
 [ext_resource type="FontVariation" path="res://fonts/acorn_font.tres" id="1_nm07f"]
 [ext_resource type="Texture2D" uid="uid://biw8lj1xgaxma" path="res://art/Hand_Drawn_Panel.png" id="2_4gni0"]
+[ext_resource type="Texture2D" uid="uid://bgxyxw2db74sj" path="res://art/checkbox_off.png" id="3_cboff"]
+[ext_resource type="Texture2D" uid="uid://dvp6rufedyyw5" path="res://art/checkbox_on.png" id="4_cbon"]
+[ext_resource type="Texture2D" uid="uid://c6jpfgskcg0p3" path="res://art/Hand_Drawn_Button.png" id="5_btn"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_disabled"]
 content_margin_left = 24.0
 content_margin_top = 14.0
 content_margin_right = 24.0
 content_margin_bottom = 14.0
-texture = ExtResource("2_4gni0")
+texture = ExtResource("5_btn")
 texture_margin_left = 17.0
 texture_margin_top = 38.0
 texture_margin_right = 18.0
@@ -23,7 +26,7 @@ content_margin_left = 24.0
 content_margin_top = 14.0
 content_margin_right = 24.0
 content_margin_bottom = 14.0
-texture = ExtResource("2_4gni0")
+texture = ExtResource("5_btn")
 texture_margin_left = 17.0
 texture_margin_top = 38.0
 texture_margin_right = 18.0
@@ -35,7 +38,7 @@ content_margin_left = 24.0
 content_margin_top = 16.0
 content_margin_right = 24.0
 content_margin_bottom = 12.0
-texture = ExtResource("2_4gni0")
+texture = ExtResource("5_btn")
 texture_margin_left = 17.0
 texture_margin_top = 38.0
 texture_margin_right = 18.0
@@ -47,7 +50,7 @@ content_margin_left = 24.0
 content_margin_top = 14.0
 content_margin_right = 24.0
 content_margin_bottom = 14.0
-texture = ExtResource("2_4gni0")
+texture = ExtResource("5_btn")
 texture_margin_left = 17.0
 texture_margin_top = 38.0
 texture_margin_right = 18.0
@@ -82,6 +85,13 @@ Button/styles/hover = SubResource("StyleBoxTexture_btn_hover")
 Button/styles/hover_pressed = SubResource("StyleBoxTexture_btn_pressed")
 Button/styles/normal = SubResource("StyleBoxTexture_btn_normal")
 Button/styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+CheckBox/constants/h_separation = 12
+CheckBox/icons/checked = ExtResource("4_cbon")
+CheckBox/icons/checked_disabled = ExtResource("4_cbon")
+CheckBox/icons/unchecked = ExtResource("3_cboff")
+CheckBox/icons/unchecked_disabled = ExtResource("3_cboff")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxTexture_btn_hover")
+CheckBox/styles/pressed = SubResource("StyleBoxTexture_btn_normal")
 Label/font_sizes/font_size = 32
 Label/fonts/font = ExtResource("1_nm07f")
 Panel/styles/panel = SubResource("StyleBoxTexture_6coeb")

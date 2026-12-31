@@ -19,7 +19,7 @@ func _on_pressed() -> void:
 	AutoloadMain.acorns -= cost
 	AutoloadMain.click_value += add
 	AutoloadMain.squirrel += squirrel
-	cost = ceili(cost * 1.15)
+	cost = ceili(cost * 1.15      )
 	update_text()
 	
 func update_text() -> void:

@@ -11,8 +11,15 @@
 [ext_resource type="Script" uid="uid://c7bj3yc6u4k2m" path="res://scripts/acorn.gd" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://dehqinnevstao" path="res://sfx/Acorn.mp3" id="7_272bh"]
 [ext_resource type="Script" uid="uid://dix7dewnma7sg" path="res://scripts/shop_buy.gd" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://bhom56kosg3so" path="res://scripts/buy_panel.gd" id="11_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://cc27jccrwfjkd" path="res://art/squirrel_large.png" id="12_dg77c"]
+[ext_resource type="Script" uid="uid://jqapir5f35di" path="res://scripts/click_counter.gd" id="14_w48qg"]
+[ext_resource type="Script" uid="uid://c780ko8k3vru7" path="res://scripts/sound.gd" id="15_vivmo"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0xm2m"]
+
+[sub_resource type="Gradient" id="Gradient_vivmo"]
+colors = PackedColorArray(1, 1, 1, 1, 0.427493, 0.42749307, 0.42749307, 1)
 
 [node name="Main" type="Node2D" unique_id=1464040168]
 
@@ -85,6 +92,27 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("4_1bvp3")
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" unique_id=1892019962]
+position = Vector2(209, 315)
+emitting = false
+amount = 1
+texture = ExtResource("3_5vw27")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 40.0
+direction = Vector2(0, -1)
+spread = 30.0
+initial_velocity_min = 300.0
+initial_velocity_max = 450.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+scale_amount_min = 0.5
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_vivmo")
+
 [node name="Acorn2" type="AudioStreamPlayer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1709625627]
 stream = ExtResource("7_272bh")
 
@@ -97,6 +125,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_0xm2m")
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 theme = ExtResource("1_7mycd")
+script = ExtResource("11_ycdy4")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel" unique_id=434939822]
 layout_mode = 1
@@ -113,7 +142,43 @@ theme_override_constants/margin_bottom = 20
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer" unique_id=2008828106]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=114598252]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=39329013]
+layout_mode = 2
+
+[node name="Shop_Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=592465559]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Shop"
+
+[node name="Manager_Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=17613629]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Manager"
+
+[node name="Settings_Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2123168239]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "⚙️"
+
+[node name="Shop_Page" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=1081848689]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page" unique_id=951819096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page/ScrollContainer" unique_id=197078673]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="+1Click" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page/ScrollContainer/VBoxContainer" unique_id=114598252]
 layout_mode = 2
 theme = ExtResource("1_7mycd")
 text = "+1 Click Power
@@ -122,15 +187,75 @@ script = ExtResource("10_4c57u")
 cost = 100
 add = 1
 
-[node name="Button2" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=477767220]
+[node name="+1Squirrel" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page/ScrollContainer/VBoxContainer" unique_id=477767220]
 layout_mode = 2
 theme = ExtResource("1_7mycd")
-text = "+1 Squirrel
+text = "+1 Squirrel (1🌰/sec)
 200 🌰"
+icon = ExtResource("12_dg77c")
+expand_icon = true
 script = ExtResource("10_4c57u")
 cost = 200
 squirrel = 1
 
+[node name="Manager_Page" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=55106887]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Manager_Page" unique_id=356125813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Manager_Page/ScrollContainer" unique_id=1604859783]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Settings_Page" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer" unique_id=715595921]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Settings_Page" unique_id=631276588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Settings_Page/ScrollContainer" unique_id=767247383]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Stats Label" type="RichTextLabel" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Settings_Page/ScrollContainer/VBoxContainer" unique_id=1003249440]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+text = "Stats:"
+fit_content = true
+
+[node name="Times Clicked" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Settings_Page/ScrollContainer/VBoxContainer" unique_id=1272582027]
+layout_mode = 2
+text = "Times Clicked"
+script = ExtResource("14_w48qg")
+
+[node name="Sound" type="CheckBox" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Settings_Page/ScrollContainer/VBoxContainer" unique_id=1821854461]
+layout_mode = 2
+button_pressed = true
+text = "Sound On?"
+alignment = 1
+script = ExtResource("15_vivmo")
+
 [connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Acorn" method="_on_pressed"]
-[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button" method="_on_pressed"]
-[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button2" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Button2" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/HBoxContainer/Shop_Button" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel" method="_on_shop_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/HBoxContainer/Manager_Button" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel" method="_on_manager_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/HBoxContainer/Settings_Button" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel" method="_on_settings_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page/ScrollContainer/VBoxContainer/+1Click" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page/ScrollContainer/VBoxContainer/+1Click" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page/ScrollContainer/VBoxContainer/+1Squirrel" to="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/Buy Panel/MarginContainer/VBoxContainer/Shop_Page/ScrollContainer/VBoxContainer/+1Squirrel" method="_on_pressed"]
