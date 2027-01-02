@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 AutoloadMain="*uid://dsti8d7ruq18w"
 
+[display]
+
+mouse_cursor/custom_image="uid://o8onx7fkldld"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
